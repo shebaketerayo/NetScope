@@ -14,6 +14,6 @@ std::vector<std::vector<std::uint8_t>> DemoSource::frames() const {
         result.push_back(f);
     }
     std::vector<std::uint8_t> arp(42,0); arp[12]=8; arp[13]=6;
-    result.push_back(arp); result.emplace_back(10,0);
+    result.push_back(arp); result.emplace_back(10u,std::uint8_t{0});
     return result;
 }
