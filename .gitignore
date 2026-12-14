@@ -1,0 +1,5 @@
+/build*/
+*.csv
+*.pcap
+*.pcapng
+!examples/*.csv

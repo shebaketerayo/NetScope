@@ -1,0 +1,8 @@
+category,key,packets,bytes
+total,all,6,344
+protocol,ICMP,1,98
+protocol,OTHER_IPV4,1,60
+protocol,TCP,1,60
+protocol,UDP,1,74
+source,192.0.2.1,4,292
+destination,198.51.100.2,4,292

@@ -1,0 +1,41 @@
+@startuml
+class PacketInfo <<struct>> {
+ +kind: PacketKind
+ +source: string
+ +destination: string
+ +protocol: string
+ +wireBytes: uint32
+}
+class PacketParser {
+ +parse(data, captured, wireBytes): PacketInfo
+}
+class Counter <<struct>> {
+ +packets: uint64
+ +bytes: uint64
+}
+class Statistics {
+ -total_: Counter
+ -ipv4_, other_, malformed_: uint64
+ -protocols_, sources_, destinations_: map
+ +add(packet): void
+ +print(out): void
+ +writeCsv(path): void
+}
+class Capture {
+ +list(): void
+ +run(source, offline, filter, seconds, stats): void
+}
+class DemoSource {
+ +frames(): vector<vector<uint8>>
+}
+PacketParser ..> PacketInfo : создаёт
+Statistics ..> PacketInfo : читает
+Statistics "1" *-- "1..*" Counter : владеет
+Capture ..> PacketParser : использует
+Capture ..> Statistics : наполняет
+note bottom of DemoSource
+ main() передаёт кадры DemoSource
+ в PacketParser и результат в Statistics.
+ main — функция, не класс.
+end note
+@enduml

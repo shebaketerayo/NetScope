@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+actor "Пользователь" as User
+rectangle NetScope {
+ usecase "Перечислить интерфейсы" as List
+ usecase "Захватить Ethernet-трафик" as Live
+ usecase "Прочитать PCAP" as Read
+ usecase "Запустить демонстрацию" as Demo
+ usecase "Сформировать статистику" as Stats
+ usecase "Экспортировать CSV" as CSV
+}
+User --> List
+User --> Live
+User --> Read
+User --> Demo
+User --> CSV
+Live ..> Stats : <<include>>
+Read ..> Stats : <<include>>
+Demo ..> Stats : <<include>>
+note bottom of Live
+ BPF задаётся как параметр Live/Read.
+ CSV — необязательный результат сеанса.
+end note
+@enduml

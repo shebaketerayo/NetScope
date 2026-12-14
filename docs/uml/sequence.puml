@@ -1,0 +1,27 @@
+@startuml
+actor Пользователь as User
+participant "main()" as Main
+participant "DemoSource" as Demo
+participant "PacketParser" as Parser
+participant "Statistics" as Stats
+User -> Main : --demo --csv report.csv
+Main -> Demo : frames()
+Demo --> Main : 6 искусственных кадров
+loop каждый кадр
+ Main -> Parser : parse(data, captured, wireBytes)
+ Parser --> Main : PacketInfo
+ Main -> Stats : add(packet)
+end
+Main -> Stats : print(cout)
+Stats --> User : статистика
+opt задан --csv
+ Main -> Stats : writeCsv(path)
+ alt ошибка открытия / записи
+  Stats --> Main : exception
+  Main --> User : stderr, код 1
+ else успех
+  Stats --> Main : CSV записан
+ end
+end
+Main --> User : код 0 при успехе
+@enduml
